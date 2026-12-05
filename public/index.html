@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>ZEKORA AI</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>ZEKORA AI</h1>
+      <p>Türkçe yapay zekâ asistanın</p>
+    </header>
+
+    <main id="chat">
+      <div class="message bot">
+        Merhaba! Ben ZEKORA AI. Sana nasıl yardımcı olabilirim?
+      </div>
+    </main>
+
+    <form id="chatForm">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Mesajını yaz..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="sendButton">Gönder</button>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
