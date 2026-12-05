@@ -11,6 +11,7 @@ form.addEventListener("submit", async (event) => {
 
   addMessage(message, "user");
   input.value = "";
+
   button.disabled = true;
   button.textContent = "Yazıyor...";
 
@@ -26,16 +27,17 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Bir hata oluştu.");
+      throw new Error(data.error || "Sunucu hatası: " + response.status);
     }
 
-    addMessage(data.reply || "Yanıt alınamadı.", "bot");
+    addMessage(data.reply || "Yapay zekâ boş cevap verdi.", "bot");
+
   } catch (error) {
-    addMessage("Bağlantı hatası. Lütfen tekrar dene.", "bot");
+    addMessage("HATA: " + error.message, "bot");
+
   } finally {
     button.disabled = false;
     button.textContent = "Gönder";
-    input.focus();
   }
 });
 
